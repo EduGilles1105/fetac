@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetac - Rede de Devs 🚀</title>
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="reset.css">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="components.css">
+    <link rel="stylesheet" href="theme.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Estilos específicos das telas */
+        
+        .login-tela, .cadastro-tela {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .login-container, .cadastro-container {
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        .login-branding, .cadastro-branding {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .login-branding h1, .cadastro-branding h1 {
+            color: var(--roxo);
+            margin: 20px 0 10px;
+        }
+        
+        .tagline {
+            color: #6b7280;
+            font-size: 1.0625rem;
+        }
+        
+        .mascote-animado {
+            max-width: 120px;
+            margin: 0 auto;
+            display: block;
+        }
+        
+        .login-rodape, .cadastro-rodape {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .login-rodape p, .cadastro-rodape p {
+            margin-bottom: 10px;
+            color: #6b7280;
+        }
+        
+        /* Feed */
+        .feed-tela {
+            display: flex;
+            gap: 0;
+        }
+        
+        .feed-container {
+            flex: 1;
+            padding: 30px;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .composer-card {
+            margin-bottom: 30px;
+        }
+        
+        .composer-header {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .composer-header .avatar {
+            flex-shrink: 0;
+        }
+        
+        .composer-header textarea {
+            flex: 1;
+            border: 2px solid var(--roxo);
+            border-radius: var(--border-grande);
+        }
+        
+        .composer-meta {
+            margin-bottom: 16px;
+        }
+        
+        .posts-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .post {
+            animation: slide-in-up 300ms ease-out;
+        }
+        
+        .comentarios-sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            border-left: 3px solid var(--roxo);
+            overflow-y: auto;
+            z-index: 200;
+            padding: 20px;
+            box-shadow: -8px 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comentarios-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--cinza-claro);
+        }
+        
+        .comentarios-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .comentario-item {
+            padding: 12px;
+            border-radius: var(--border-medio);
+        }
+        
+        .form-comentario {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .form-comentario textarea {
+            min-height: 60px;
+        }
+        
+        /* Perfil */
+        .perfil-tela {
+            min-height: 100vh;
+            padding: 30px;
+        }
+        
+        .perfil-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-top: 80px;
+        }
+        
+        .perfil-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .perfil-header .avatar-grande {
+            margin: 0 auto 20px;
+        }
+        
+        .perfil-info strong {
+            display: block;
+            font-size: 1.875rem;
+            margin-bottom: 10px;
+        }
+        
+        .bio {
+            color: #6b7280;
+            font-style: italic;
+            margin: 15px 0;
+        }
+        
+        .perfil-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 30px 0;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat strong {
+            display: block;
+            font-size: 1.875rem;
+            color: var(--roxo);
+            margin-bottom: 8px;
+        }
+        
+        /* Busca */
+        .busca-tela {
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .busca-hero {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px;
+        }
+        
+        .busca-resultados {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .resultado-busca {
+            cursor: pointer;
+        }
+        
+        .resultado-busca:hover {
+            box-shadow: var(--sombra-grande);
+        }
+        
+        /* Loading e vazio */
+        .carregando-msg {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--roxo);
+        }
+        
+        .carregando-msg .spinner {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 20px;
+        }
+        
+        .vazio-msg {
+            text-align: center;
+            padding: 40px 20px;
+            color: #9ca3af;
+            font-size: 1.1875rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .comentarios-sidebar {
+                width: 100%;
+                border-left: none;
+                border-bottom: 3px solid var(--roxo);
+            }
+            
+            .perfil-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .feed-container {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .login-container, .cadastro-container {
+                max-width: 100%;
+            }
+            
+            .perfil-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .comentarios-sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+    
+    <!-- Template: Login -->
+    <template id="login-template">
+        <section class="tela login-tela">
+            <div class="login-container">
+                <div class="login-branding">
+                    <h1 class="logo-f">F</h1>
+                    <h1>Bem-vindo de volta</h1>
+                    <p class="tagline">Fetac - Rede da Comunidade Dev</p>
+                </div>
+                
+                <form id="form-login" class="card">
+                    <div class="form-group">
+                        <label for="email-login">Email</label>
+                        <input type="email" id="email-login" placeholder="seu@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha-login">Senha</label>
+                        <input type="password" id="senha-login" placeholder="Sua senha secreta" required>
+                        <small class="texto-ajuda">Use uma senha segura</small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primario btn-grande">
+                        <span class="btn-texto">Entrar</span>
+                        <span class="btn-loader" style="display:none;">
+                            <div class="spinner"></div>
+                        </span>
+                    </button>
+                    
+                    <div id="erro-login" class="mensagem-erro" style="display:none;"></div>
+                </form>
+                
+                <div class="login-rodape">
+                    <p>Ainda não tem conta?</p>
+                    <a href="#cadastro" class="link-importante">Criar conta</a>
+                </div>
+            </div>
+        </section>
+    </template>
+    
+    <!-- Template: Cadastro -->
+    <template id="cadastro-template">
+        <section class="tela cadastro-tela">
+            <div class="cadastro-container">
+                <div class="cadastro-branding">
+                    <h1 class="logo-f">F</h1>
+                    <h1>Vem fazer parte da bravura! 🎉</h1>
+                    <p class="tagline">Crie sua conta e conecte com a comunidade</p>
+                </div>
+                
+                <form id="form-cadastro" class="card">
+                    <div class="form-group">
+                        <label for="nome-cadastro">Nome</label>
+                        <input type="text" id="nome-cadastro" placeholder="Seu nome incrível" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email-cadastro">Email</label>
+                        <input type="email" id="email-cadastro" placeholder="seu@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="senha-cadastro">Senha</label>
+                        <input type="password" id="senha-cadastro" placeholder="Algo forte tipo sua senha de WiFi" required>
+                        <div class="force-meter">
+                            <div class="force-bar"><div class="force-bar-preenchimento"></div></div>
+                            <span class="force-texto">Força: Fraca 😅</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="tipo-usuario">Tipo de Usuário</label>
+                        <select id="tipo-usuario" required>
+                            <option value="">Escolha uma opção</option>
+                            <option value="aluno">🎓 Aluno</option>
+                            <option value="professor">👨‍🏫 Professor</option>
+                            <option value="empresa">💼 Empresa</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primario btn-grande">
+                        <span class="btn-texto">CRIAR CONTA E COMEÇAR</span>
+                        <span class="btn-loader" style="display:none;">
+                            <div class="spinner"></div>
+                        </span>
+                    </button>
+                    
+                    <div id="erro-cadastro" class="mensagem-erro" style="display:none;"></div>
+                </form>
+                
+                <div class="cadastro-rodape">
+                    <p>Já tem conta?</p>
+                    <a href="#login" class="link-importante">ENTRAR 🔑</a>
+                </div>
+            </div>
+        </section>
+    </template>
+    
+    <!-- Template: Feed -->
+    <template id="feed-template">
+        <section class="tela feed-tela">
+            <header class="header-sticky">
+                <div class="header-container">
+                    <div class="logo-area">
+                        <h1 class="logo-f">F</h1>
+                    </div>
+                    <input type="text" class="busca-input" placeholder="Explorar Fetac..." id="buscador-feed">
+                    <div class="header-user">
+                        <a href="#perfil" style="display: inline-block;">
+                            <img id="avatar-header" src="data:image/svg+xml,%3Csvg%3E%3C/svg%3E" alt="Seu avatar" class="avatar-pequeno" style="cursor:pointer;">
+                        </a>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="feed-container">
+                <div class="composer-card card">
+                    <div class="composer-header">
+                        <img id="avatar-composer" src="data:image/svg+xml,%3Csvg%3E%3C/svg%3E" alt="Seu avatar" class="avatar">
+                        <textarea id="textarea-post" placeholder="O que você quer compartilhar, dev? 💭" maxlength="500" rows="3"></textarea>
+                    </div>
+                    <div class="composer-meta">
+                        <input type="text" id="tags-input" placeholder="Tags (ex: python, vagas, memes)" maxlength="200">
+                    </div>
+                    <button id="btn-publicar" class="btn btn-primario">PUBLICAR ISSO! 🚀</button>
+                </div>
+                
+                <div id="feed-posts" class="posts-container">
+                    <!-- Posts carregados dinamicamente -->
+                </div>
+                
+                <div id="feed-loader" class="carregando-msg" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Carregando enquanto você toma um café ☕</p>
+                </div>
+            </main>
+            
+            <aside id="sidebar-comentarios" class="comentarios-sidebar" style="display:none;">
+                <div class="comentarios-header">
+                    <h3>Conversa</h3>
+                    <button id="fechar-comentarios" class="btn-fechar">✕</button>
+                </div>
+                <div id="comentarios-lista" class="comentarios-lista"></div>
+                <form id="form-novo-comentario" class="form-comentario">
+                    <textarea placeholder="Sua resposta..." maxlength="200" required></textarea>
+                    <button type="submit" class="btn btn-secundario btn-pequeno">Responder</button>
+                </form>
+            </aside>
+        </section>
+    </template>
+    
+    <!-- Template: Perfil -->
+    <template id="perfil-template">
+        <section class="tela perfil-tela">
+            <header class="header-sticky">
+                <div class="header-container">
+                    <a href="#feed" class="btn-voltar">← Voltar</a>
+                    <h1 class="logo">Meu Perfil</h1>
+                    <div class="header-user">
+                        <button id="btn-logout" class="btn btn-perigo btn-pequeno">Sair 🔓</button>
+                    </div>
+                </div>
+            </header>
+            
+            <main class="perfil-container">
+                <div class="perfil-header card">
+                    <img id="perfil-foto" src="data:image/svg+xml,%3Csvg%3E%3C/svg%3E" alt="Avatar" class="avatar-grande">
+                    <div class="perfil-info">
+                        <h2 id="perfil-nome"></h2>
+                        <span id="perfil-badge" class="badge"></span>
+                        <p id="perfil-bio" class="bio"></p>
+                    </div>
+                </div>
+                
+                <div class="perfil-stats">
+                    <div class="stat card">
+                        <strong id="stat-posts">0</strong>
+                        <span>Publicações</span>
+                    </div>
+                    <div class="stat card">
+                        <strong id="stat-curtidas">0</strong>
+                        <span>Curtidas Recebidas</span>
+                    </div>
+                    <div class="stat card">
+                        <strong id="stat-seguidores">0</strong>
+                        <span>Seguidores</span>
+                    </div>
+                </div>
+                
+                <button id="btn-editar-perfil" class="btn btn-secundario btn-grande">Editar Perfil ✏️</button>
+                
+                <div id="perfil-posts" class="posts-container" style="margin-top: 30px;">
+                    <!-- Posts do usuário -->
+                </div>
+            </main>
+        </section>
+    </template>
+    
+    <!-- Template: Busca -->
+    <template id="busca-template">
+        <section class="tela busca-tela">
+            <div class="busca-hero">
+                <h1>Explorar a Comunidade 🌍</h1>
+                <div class="busca-container" style="margin: 20px 0;">
+                    <input type="text" id="input-busca" placeholder="Buscar usuários, posts, tags..." class="busca-input-grande">
+                </div>
+                <div class="filtros-busca">
+                    <button class="filtro ativo" data-filtro="tudo">Tudo</button>
+                    <button class="filtro" data-filtro="posts">Posts</button>
+                    <button class="filtro" data-filtro="usuarios">Usuários</button>
+                    <button class="filtro" data-filtro="tags">Tags</button>
+                </div>
+            </div>
+            
+            <main class="busca-resultados">
+                <div id="resultados-container" class="resultados-grid">
+                    <!-- Resultados carregados dinamicamente -->
+                </div>
+            </main>
+        </section>
+    </template>
+    
+    <!-- Modal: Edição de Perfil -->
+    <div id="modal-editar-perfil" class="modal" style="display:none;">
+        <div class="modal-conteudo card">
+            <button class="btn-fechar">✕</button>
+            <h2>Editar Seu Perfil</h2>
+            <form id="form-editar-perfil">
+                <div class="form-group">
+                    <label for="bio-edit">Bio (máx 200 caracteres)</label>
+                    <textarea id="bio-edit" maxlength="200"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primario">Salvar Mudanças 💾</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="utils.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui.js"></script>
+    <script src="feed.js"></script>
+    <script src="profile.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
